@@ -1,0 +1,18 @@
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.venv/
+
+# Generated figures and tables (recreate by running the notebook)
+notebook/*.png
+notebook/*.csv
+!notebook/*.ipynb
+
+# Raw data is not redistributed (see data/README.md)
+data/*
+!data/README.md
+
+# OS files
+.DS_Store
+Thumbs.db
