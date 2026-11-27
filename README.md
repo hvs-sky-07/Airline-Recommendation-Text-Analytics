@@ -2,7 +2,7 @@
 
 Predicting whether airline passengers recommend an airline from 23,171 reviews, comparing service ratings, review text and both combined with machine learning and text analytics in Python.
 
-![Model comparison](images/model_comparison.png)
+![Model comparison](model_comparison.png)
 
 ## Results at a glance
 
@@ -20,7 +20,9 @@ Airlines collect thousands of reviews but often can't tell which parts of the se
 
 ## Data
 
-23,171 airline reviews with seven service ratings, an overall rating, traveller and seat type, airline, review text and a Recommended (yes/no) label. The dataset was provided for the module and is not included; see [`data/README.md`](data/README.md).
+The analysis uses 23,171 airline customer reviews with 20 columns: seven service ratings (1 to 5), an overall rating, traveller type, seat type, route, airline name, review text and a Recommended (yes/no) label. The dataset was provided for the module as `ITAO7105_Airline_review_assignment_data.csv` and is not included in this repository.
+
+To run the notebook, place the CSV in the same folder as `airline_recommendation_analysis.ipynb`.
 
 ## Approach
 
@@ -34,7 +36,7 @@ Following the CRISP-DM process:
 
 ## Key findings
 
-![Feature dominance in the combined model](images/feature_dominance.png)
+![Feature dominance in the combined model](feature_dominance.png)
 
 - **Ratings carry most of the signal:** in the best model, 58.7% of importance comes from service ratings, 21.4% from sentiment scores and 19.2% from TF-IDF terms.
 - **Text adds a small but real gain:** about 0.9 percentage points of F1 on top of ratings alone.
@@ -42,7 +44,7 @@ Following the CRISP-DM process:
 - **Customer service and delays** are the most common themes in negative reviews.
 - **Recommendations:** make Economy Class service more consistent, set clearer value expectations on fares and inclusions, and target WiFi investment at the routes and travellers who use it.
 
-![Complaint themes in not-recommended reviews](images/complaint_reasons.png)
+![Complaint themes in not-recommended reviews](complaint_reasons.png)
 
 ## Tools
 
@@ -51,11 +53,10 @@ Python · pandas · scikit-learn · NLTK (VADER) · TextBlob · scipy · matplot
 ## Repository structure
 
 ```
-├── notebook/airline_recommendation_analysis.ipynb   # full analysis with outputs and 24 figures
-├── data/README.md                                   # data description
-├── report/                                          # full written report (PDF)
-├── images/                                          # figures used in this README
-└── requirements.txt
+├── airline_recommendation_analysis.ipynb        # full analysis with outputs and 24 figures
+├── Airline_Customer_Recommendation_Report.pdf   # full written report
+├── requirements.txt
+└── *.png                                        # figures used in this README
 ```
 
 ## How to run
@@ -64,13 +65,13 @@ Python · pandas · scikit-learn · NLTK (VADER) · TextBlob · scipy · matplot
 pip install -r requirements.txt
 ```
 
-Place the dataset next to the notebook (see [`data/README.md`](data/README.md)), then run `notebook/airline_recommendation_analysis.ipynb` from top to bottom. The NLTK resources it needs are downloaded automatically.
+Place the dataset next to the notebook (see the Data section), then run `airline_recommendation_analysis.ipynb` from top to bottom. The NLTK resources it needs are downloaded automatically.
 
 The notebook is saved with its outputs, so you can read the results and charts on GitHub without running it.
 
 ## Report
 
-The full report, including the literature review, error analysis of the sentiment models and limitations, is in [`report/`](report/Airline_Customer_Recommendation_Report.pdf).
+The full report, including the literature review, error analysis of the sentiment models and limitations, is in [Airline_Customer_Recommendation_Report.pdf](Airline_Customer_Recommendation_Report.pdf).
 
 ---
 
